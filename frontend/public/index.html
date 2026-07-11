@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico">
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta
+      name="viewport"
+      content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, user-scalable=no"
+    />
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate"
+    />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body, html {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      #splash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 1;
+        transition: opacity 0.5s ease-out;
+      }
+
+      #splash-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        z-index: 10;
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .circular-progress {
+        position: relative;
+        width: 200px;
+        height: 200px;
+      }
+
+      .progress-ring {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .progress-ring-circle {
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke-width: 12;
+        stroke-linecap: round;
+      }
+
+      .progress-ring-bg {
+        stroke: rgba(255, 255, 255, 0.1);
+      }
+
+      .progress-ring-fill {
+        stroke: url(#progressGradient);
+        stroke-dasharray: 565.48;
+        stroke-dashoffset: 565.48;
+        transition: stroke-dashoffset 0.3s ease;
+        filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.6));
+      }
+
+      .progress-inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 2;
+      }
+
+      .progress-percent {
+        font-size: 36px;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1;
+        margin-bottom: 4px;
+        letter-spacing: -0.5px;
+      }
+
+      .progress-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .loading-text {
+        font-size: 13px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.5);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-top: 8px;
+      }
+
+      #splash-screen.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @media (max-width: 768px) {
+        .circular-progress {
+          width: 160px;
+          height: 160px;
+        }
+
+        .progress-ring-circle {
+          stroke-width: 10;
+        }
+
+        .progress-percent {
+          font-size: 28px;
+        }
+
+        .progress-label {
+          font-size: 10px;
+        }
+
+        .loading-text {
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .circular-progress {
+          width: 140px;
+          height: 140px;
+        }
+
+        .progress-ring-circle {
+          stroke-width: 8;
+        }
+
+        .progress-percent {
+          font-size: 24px;
+        }
+
+        .progress-label {
+          font-size: 9px;
+        }
+
+        .loading-text {
+          font-size: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+
+    <script>
+      if (!crossOriginIsolated) SharedArrayBuffer = ArrayBuffer;
+    </script>
+  </head>
+
+  <body>
+    <div id="splash-screen">
+      <svg width="0" height="0" style="position: absolute;">
+        <defs>
+          <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#34d399;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div id="splash-content">
+        <div class="circular-progress">
+          <svg class="progress-ring" viewBox="0 0 200 200">
+            <circle
+              class="progress-ring-circle progress-ring-bg"
+              cx="100"
+              cy="100"
+              r="90"
+            ></circle>
+            <circle
+              class="progress-ring-circle progress-ring-fill"
+              id="progress-circle"
+              cx="100"
+              cy="100"
+              r="90"
+            ></circle>
+          </svg>
+          
+          <div class="progress-inner">
+            <div class="progress-percent" id="progress-percent">0%</div>
+            <div class="progress-label" id="progress-label">Iniciando</div>
+          </div>
+        </div>
+        
+        <div class="loading-text" id="loading-text">Carregando...</div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+    <noscript>Você precisa habilitar JavaScript para executar este aplicativo.</noscript>
+
+    <script>
+      let progress = 0;
+      const progressCircle = document.getElementById('progress-circle');
+      const progressPercent = document.getElementById('progress-percent');
+      const progressLabel = document.getElementById('progress-label');
+      const loadingText = document.getElementById('loading-text');
+      
+      const circumference = 2 * Math.PI * 90;
+      const statusLabels = ['Iniciando', 'Carregando', 'Configurando', 'Conectando', 'Preparando', 'Finalizando'];
+      
+      progressCircle.style.strokeDasharray = circumference;
+      progressCircle.style.strokeDashoffset = circumference;
+      
+      const updateProgress = () => {
+        if (progress < 25) {
+          progress += Math.random() * 3 + 1.5;
+        } else if (progress < 50) {
+          progress += Math.random() * 2.5 + 1;
+        } else if (progress < 80) {
+          progress += Math.random() * 2 + 0.8;
+        } else if (progress < 95) {
+          progress += (95 - progress) / 8;
+        }
+        
+        const currentProgress = Math.min(progress, 100);
+        const offset = circumference - (currentProgress / 100) * circumference;
+        progressCircle.style.strokeDashoffset = offset;
+        
+        progressPercent.textContent = Math.floor(currentProgress) + '%';
+        
+        const statusIndex = Math.floor((currentProgress / 100) * statusLabels.length);
+        if (statusIndex < statusLabels.length) {
+          progressLabel.textContent = statusLabels[statusIndex];
+        }
+        
+        if (currentProgress >= 100) {
+          progressLabel.textContent = 'Completo';
+          loadingText.textContent = 'Concluído!';
+          loadingText.style.color = 'rgba(34, 211, 153, 0.9)';
+          
+          setTimeout(() => {
+            const splashScreen = document.getElementById('splash-screen');
+            splashScreen.classList.add('fade-out');
+            
+            setTimeout(() => {
+              splashScreen.remove();
+            }, 500);
+          }, 800);
+        }
+      };
+      
+      const interval = setInterval(() => {
+        updateProgress();
+        
+        if (progress >= 100) {
+          clearInterval(interval);
+        }
+      }, 100);
+      
+      window.finishProgress = () => {
+        progress = 100;
+        updateProgress();
+      };
+      
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          if (progress < 85) {
+            progress = 85;
+          }
+        }, 600);
+      });
+      
+      setTimeout(() => {
+        if (document.getElementById('splash-screen')) {
+          window.finishProgress();
+        }
+      }, 12000);
+    </script>
+  </body>
+</html>
