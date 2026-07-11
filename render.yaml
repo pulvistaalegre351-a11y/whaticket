@@ -63,7 +63,6 @@ services:
     name: whitelabel-frontend
     env: static
     plan: free
-    region: ohio
     buildCommand: "cd frontend && npm install && npm run build"
     staticPublishPath: "frontend/build"
     envVars:
